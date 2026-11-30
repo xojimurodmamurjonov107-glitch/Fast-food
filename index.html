@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FastBite Andijon — Fast food yetkazib berish</title>
+  <meta name="description" content="Andijon shahri va viloyati bo'ylab tezkor fast food yetkazib berish: lavash, hot-dog, pitsa, burger, setlar va ichimliklar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%94%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Yuklanish animatsiyasi ===== -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader__burger">🍔</div>
+    <p>Mazali taomlar tayyorlanmoqda...</p>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#bosh" class="logo" aria-label="FastBite Andijon — bosh sahifa">
+        <span class="logo__icon">🍔</span>
+        <span class="logo__text">FastBite<small>Andijon</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Asosiy navigatsiya">
+        <a href="#bosh" class="nav__link active">Bosh sahifa</a>
+        <a href="#menyu" class="nav__link">Menyu</a>
+        <a href="#aksiyalar" class="nav__link">Aksiyalar</a>
+        <a href="#haqimizda" class="nav__link">Biz haqimizda</a>
+        <a href="#aloqa" class="nav__link">Aloqa</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Qidiruv">🔍</button>
+        <button class="icon-btn" id="themeToggle" aria-label="Mavzuni almashtirish">🌙</button>
+        <button class="icon-btn cart-btn" id="cartOpen" aria-label="Savatcha">
+          🛒<span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="btn btn--primary header__order" id="headerOrder">Buyurtma berish</button>
+        <button class="icon-btn burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Qidiruv paneli -->
+    <div class="searchbar" id="searchbar">
+      <div class="container searchbar__inner">
+        <input type="search" id="headerSearch" placeholder="Mahsulot nomini yozing: lavash, burger, pitsa..." autocomplete="off">
+        <button class="btn btn--ghost" id="searchClose">Yopish</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="bosh">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero__bg-shape hero__bg-shape--1"></div>
+      <div class="hero__bg-shape hero__bg-shape--2"></div>
+      <div class="container hero__inner">
+        <div class="hero__text reveal">
+          <span class="pill">🔥 Andijon shahri va viloyati bo'ylab yetkazib berish</span>
+          <h1>Eng mazali fast food — endi sizga <span class="accent">yanada yaqin!</span></h1>
+          <p>Sevimli taomingizni tanlang va buyurtma bering! Issiq, yangi va tez — eshigingizgacha olib boramiz.</p>
+          <div class="hero__btns">
+            <button class="btn btn--yellow btn--lg" id="heroOrder">🍔 Buyurtma berish</button>
+            <a href="#menyu" class="btn btn--outline-light btn--lg">Menyuni ko'rish</a>
+          </div>
+          <ul class="hero__info">
+            <li><strong>30–60 daq</strong><span>Taxminiy yetkazish*</span></li>
+            <li><strong>150 000</strong><span>so'mdan bepul yetkazish*</span></li>
+            <li><strong>16</strong><span>hudud xizmat ko'rsatadi</span></li>
+          </ul>
+          <small class="hero__note">* Namunaviy ma'lumotlar. Haqiqiy shartlar restoran tomonidan belgilanadi.</small>
+        </div>
+        <div class="hero__visual reveal">
+          <div class="hero__circle">
+            <span class="hero__food hero__food--main">🍔</span>
+            <span class="hero__food hero__food--a">🍕</span>
+            <span class="hero__food hero__food--b">🌯</span>
+            <span class="hero__food hero__food--c">🌭</span>
+            <span class="hero__food hero__food--d">🥤</span>
+            <span class="hero__food hero__food--e">🍟</span>
+          </div>
+          <div class="hero__sticker">-30%<small>Bugungi aksiya</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Afzalliklar chizig'i ===== -->
+    <section class="strip">
+      <div class="container strip__inner">
+        <div class="strip__item">🚀 <span>Tezkor yetkazish</span></div>
+        <div class="strip__item">🥩 <span>Yangi mahsulotlar</span></div>
+        <div class="strip__item">💳 <span>Qulay to'lov usullari</span></div>
+        <div class="strip__item">⭐ <span>Yuqori sifat</span></div>
+      </div>
+    </section>
+
+    <!-- ===== AKSIYALAR ===== -->
+    <section class="section" id="aksiyalar">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Maxsus takliflar</span>
+          <h2>🔥 Aksiyalar</h2>
+          <p>Chegirmalar, 1+1 takliflar va kun mahsuloti</p>
+        </div>
+
+        <div class="promo-top reveal">
+          <article class="deal" id="dealOfDay"></article>
+          <div class="promo-banners">
+            <div class="banner banner--red">
+              <span class="banner__tag">1+1</span>
+              <h3>Ikkinchisi — bepul!</h3>
+              <p>Belgilangan mahsulotlardan 2 ta oling, bittasi sovg'a.</p>
+              <button class="btn btn--yellow" data-scroll-promo="bogoGrid">Ko'rish</button>
+            </div>
+            <div class="banner banner--dark">
+              <span class="banner__tag">KOD</span>
+              <h3>ANDIJON10</h3>
+              <p>Savatchada promo-kodni kiriting va qo'shimcha 10% chegirma oling.</p>
+              <button class="btn btn--primary" id="promoOpenCart">Savatchani ochish</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-title reveal">Chegirmadagi mahsulotlar</h3>
+        <div class="grid" id="saleGrid"></div>
+
+        <h3 class="sub-title reveal">1+1 aksiyalari</h3>
+        <div class="grid" id="bogoGrid"></div>
+
+        <h3 class="sub-title reveal">Maxsus setlar</h3>
+        <div class="grid" id="specialSets"></div>
+      </div>
+    </section>
+
+    <!-- ===== MENYU ===== -->
+    <section class="section section--alt" id="menyu">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Bizning taomlar</span>
+          <h2>🍽️ Menyu</h2>
+          <p>Kategoriyani tanlang, qidiring va savatchaga qo'shing</p>
+        </div>
+
+        <div class="tabs" id="categoryTabs" role="tablist" aria-label="Kategoriyalar"></div>
+
+        <div class="toolbar">
+          <div class="toolbar__search">
+            <span>🔍</span>
+            <input type="search" id="menuSearch" placeholder="Mahsulot nomi bo'yicha qidirish" autocomplete="off">
+          </div>
+          <select id="sortSelect" aria-label="Saralash">
+            <option value="default">Saralash: standart</option>
+            <option value="popular">Eng mashhur</option>
+            <option value="cheap">Eng arzon</option>
+            <option value="expensive">Eng qimmat</option>
+            <option value="rating">Reyting bo'yicha</option>
+          </select>
+          <div class="chips">
+            <button class="chip" id="chipSale" aria-pressed="false">🔥 Aksiyadagi</button>
+            <button class="chip" id="chipPopular" aria-pressed="false">⭐ Eng mashhur</button>
+            <button class="chip" id="chipFav" aria-pressed="false">❤️ Sevimlilar</button>
+          </div>
+        </div>
+
+        <p class="count" id="menuCount" aria-live="polite"></p>
+        <div id="menuContainer"></div>
+      </div>
+    </section>
+
+    <!-- ===== BIZ HAQIMIZDA ===== -->
+    <section class="section" id="haqimizda">
+      <div class="container about">
+        <div class="about__text reveal">
+          <span class="eyebrow">Biz haqimizda</span>
+          <h2>FastBite — Andijonning sevimli fast food manzili</h2>
+          <p>Biz Andijon shahri va viloyati aholisi uchun yangi, issiq va mazali taomlarni tayyorlaymiz hamda tez yetkazib beramiz. Har bir buyurtma e'tibor bilan tayyorlanadi.</p>
+          <ul class="about__hours">
+            <li><span>🕙 Dushanba – Juma</span><strong>10:00 – 23:00</strong></li>
+            <li><span>🕙 Shanba – Yakshanba</span><strong>10:00 – 00:00</strong></li>
+          </ul>
+          <small>Ish vaqti namunaviy, restoran ma'lumotlariga qarab o'zgartiring.</small>
+        </div>
+        <div class="about__cards">
+          <div class="feature reveal"><span>🥬</span><h3>Sifatli mahsulotlar</h3><p>Har kuni yangi masalliqlar va tekshirilgan ta'minotchilar.</p></div>
+          <div class="feature reveal"><span>🛵</span><h3>Tezkor yetkazib berish</h3><p>Buyurtmangiz issiq holda, belgilangan hududga olib boriladi.</p></div>
+          <div class="feature reveal"><span>🤝</span><h3>Mijozlarga xizmat</h3><p>Savollaringizga tez javob beramiz va fikringizni inobatga olamiz.</p></div>
+          <div class="feature reveal"><span>💰</span><h3>Hamyonbop narxlar</h3><p>Doimiy aksiyalar, setlar va promo-kodlar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SHARHLAR ===== -->
+    <section class="section section--dark" id="sharhlar">
+      <div class="container">
+        <div class="section__head section__head--light reveal">
+          <span class="eyebrow">Mijozlar fikrlari</span>
+          <h2>💬 Mijozlarimiz nima deydi?</h2>
+          <p>Namunaviy sharhlar — o'z mijozlaringiz fikrlari bilan almashtiring</p>
+        </div>
+        <div class="slider reveal">
+          <button class="slider__btn" id="revPrev" aria-label="Oldingi sharh">‹</button>
+          <div class="slider__viewport"><div class="slider__track" id="revTrack"></div></div>
+          <button class="slider__btn" id="revNext" aria-label="Keyingi sharh">›</button>
+        </div>
+        <div class="dots" id="revDots"></div>
+      </div>
+    </section>
+
+    <!-- ===== ALOQA ===== -->
+    <section class="section" id="aloqa">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Bog'lanish</span>
+          <h2>📞 Aloqa</h2>
+          <p>Quyidagi ma'lumotlar namuna — o'zingiznikiga almashtiring</p>
+        </div>
+        <div class="contact">
+          <div class="contact__info reveal">
+            <div class="contact__item"><span>📞</span><div><small>Telefon</small><strong>+998 XX XXX XX XX</strong></div></div>
+            <div class="contact__item"><span>✈️</span><div><small>Telegram</small><a href="#" data-sample>@telegram_nomi</a></div></div>
+            <div class="contact__item"><span>📸</span><div><small>Instagram</small><a href="#" data-sample>@instagram_nomi</a></div></div>
+            <div class="contact__item"><span>📍</span><div><small>Manzil</small><strong>Andijon shahri, ko'cha va uy raqami kiritiladi</strong></div></div>
+            <div class="contact__item"><span>🕙</span><div><small>Ish vaqti</small><strong>Har kuni 10:00 – 23:00 (namuna)</strong></div></div>
+          </div>
+          <div class="contact__map reveal" id="mapBox">
+            <div class="map-placeholder">
+              <span>🗺️</span>
+              <strong>Google Maps xaritasi uchun joy</strong>
+              <p>Google Maps'dan "Embed a map" kodini olib, shu yerdagi <code>&lt;div id="mapBox"&gt;</code> ichiga <code>&lt;iframe&gt;</code> sifatida joylashtiring.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#bosh" class="logo logo--light"><span class="logo__icon">🍔</span><span class="logo__text">FastBite<small>Andijon</small></span></a>
+        <p class="footer__about">Andijon shahri va viloyati uchun tez va mazali fast food yetkazib berish xizmati.</p>
+        <div class="socials">
+          <a href="#" data-sample aria-label="Telegram">✈️</a>
+          <a href="#" data-sample aria-label="Instagram">📸</a>
+          <a href="#" data-sample aria-label="Facebook">📘</a>
+        </div>
+      </div>
+      <div>
+        <h4>Bo'limlar</h4>
+        <ul>
+          <li><a href="#menyu">Menyu</a></li>
+          <li><a href="#aksiyalar">Aksiyalar</a></li>
+          <li><a href="#haqimizda">Biz haqimizda</a></li>
+          <li><a href="#sharhlar">Sharhlar</a></li>
+          <li><a href="#aloqa">Aloqa</a></li>
+          <li><a href="#" id="ordersLink">Buyurtmalarim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Aloqa</h4>
+        <ul>
+          <li>📞 +998 XX XXX XX XX</li>
+          <li>📍 Andijon shahri (namuna manzil)</li>
+          <li>✈️ @telegram_nomi</li>
+          <li>📸 @instagram_nomi</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ish vaqti</h4>
+        <ul>
+          <li>Du–Ju: 10:00 – 23:00</li>
+          <li>Sh–Ya: 10:00 – 00:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container"><p>© <span id="year"></span> FastBite Andijon. Barcha huquqlar himoyalangan.</p></div>
+    </div>
+  </footer>
+
+  <!-- ===== SAVATCHA (yon panel) ===== -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Savatcha" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>🛒 Savatcha</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Savatchani yopish">✕</button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFoot">
+      <div class="dtype" role="group" aria-label="Yetkazib berish turi">
+        <button class="dtype__btn active" data-dtype="courier">🛵 Kuryer</button>
+        <button class="dtype__btn" data-dtype="pickup">🏪 Olib ketish</button>
+      </div>
+      <label class="field-inline" id="cartDistrictWrap">
+        <span>Yetkazib berish hududi</span>
+        <select id="cartDistrict"></select>
+      </label>
+      <div class="promo-input">
+        <input type="text" id="promoInput" placeholder="Promo-kod (masalan: ANDIJON10)" autocomplete="off">
+        <button class="btn btn--dark" id="promoApply">Qo'llash</button>
+      </div>
+      <dl class="totals" id="cartTotals"></dl>
+      <button class="btn btn--primary btn--block btn--lg" id="checkoutBtn">Buyurtma berish</button>
+      <button class="btn btn--ghost btn--block" id="clearCart">Savatchani tozalash</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAHSULOT MODALI ===== -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__box modal__box--wide">
+      <button class="modal__close" data-close aria-label="Yopish">✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT MODALI ===== -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__box modal__box--checkout">
+      <button class="modal__close" data-close aria-label="Yopish">✕</button>
+      <h2>📝 Buyurtmani rasmiylashtirish</h2>
+      <div class="checkout">
+        <form id="checkoutForm" novalidate>
+          <fieldset>
+            <legend>Shaxsiy ma'lumotlar</legend>
+            <div class="field">
+              <label for="fName">Ism va familiya *</label>
+              <input type="text" id="fName" name="name" placeholder="Masalan: Ali Valiyev" autocomplete="name">
+              <small class="error" data-error="fName"></small>
+            </div>
+            <div class="field">
+              <label for="fPhone">Telefon raqami *</label>
+              <input type="tel" id="fPhone" name="phone" placeholder="+998 (90) 123-45-67" autocomplete="tel" inputmode="tel">
+              <small class="error" data-error="fPhone"></small>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Yetkazib berish turi</legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="dtype" value="courier" checked><span>🛵 Kuryer orqali yetkazib berish</span></label>
+              <label class="option"><input type="radio" name="dtype" value="pickup"><span>🏪 Restorandan olib ketish</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset id="addressFieldset">
+            <legend>Manzil (Andijon viloyati)</legend>
+            <div class="field">
+              <label for="fRegion">Viloyat</label>
+              <select id="fRegion" disabled><option>Andijon viloyati</option></select>
+            </div>
+            <div class="field">
+              <label for="fDistrict">Shahar yoki tuman *</label>
+              <select id="fDistrict" name="district"></select>
+              <small class="zone-info" id="zoneInfo"></small>
+              <small class="error" data-error="fDistrict"></small>
+            </div>
+            <div class="field">
+              <label for="fMahalla">Mahalla *</label>
+              <input type="text" id="fMahalla" name="mahalla" placeholder="Mahalla nomini kiriting">
+              <small class="error" data-error="fMahalla"></small>
+            </div>
+            <div class="field">
+              <label for="fStreet">Ko'cha va uy raqami *</label>
+              <input type="text" id="fStreet" name="street" placeholder="Ko'cha nomi, uy raqami">
+              <small class="error" data-error="fStreet"></small>
+            </div>
+            <div class="field">
+              <label for="fLandmark">Mo'ljal</label>
+              <input type="text" id="fLandmark" name="landmark" placeholder="Masalan: do'kon yonida">
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>To'lov turi</legend>
+            <div class="options options--grid">
+              <label class="option"><input type="radio" name="pay" value="cash" checked><span>💵 Naqd pul</span></label>
+              <label class="option"><input type="radio" name="pay" value="click"><span>🔵 Click <em>demo</em></span></label>
+              <label class="option"><input type="radio" name="pay" value="payme"><span>🟢 Payme <em>demo</em></span></label>
+              <label class="option"><input type="radio" name="pay" value="card"><span>💳 Uzcard/Humo <em>demo</em></span></label>
+            </div>
+            <p class="demo-note" id="demoNote" hidden>⚠️ Bu to'lov turi hozircha <strong>demo</strong> rejimida. Haqiqiy to'lov amalga oshirilmaydi — to'lovni kuryerga yoki restoranda amalga oshirasiz.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="fNote">Qo'shimcha izoh</label>
+            <textarea id="fNote" name="note" rows="2" placeholder="Masalan: achchiq sous ko'proq"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block btn--lg">Buyurtmani tasdiqlash</button>
+        </form>
+
+        <aside class="summary">
+          <h3>Sizning buyurtmangiz</h3>
+          <ul id="summaryItems"></ul>
+          <dl class="totals" id="summaryTotals"></dl>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MUVAFFAQIYAT MODALI ===== -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__box modal__box--small">
+      <button class="modal__close" data-close aria-label="Yopish">✕</button>
+      <div class="success">
+        <div class="success__check">✓</div>
+        <h2>Buyurtma qabul qilindi!</h2>
+        <p>Buyurtma raqami: <strong id="successNo"></strong></p>
+        <div class="success__details" id="successDetails"></div>
+        <p class="success__note">Demo rejim: buyurtma ma'lumotlari faqat shu qurilmada saqlandi va hech qayerga yuborilmadi.</p>
+        <button class="btn btn--primary btn--block" data-close>Yaxshi, rahmat!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BUYURTMALAR TARIXI ===== -->
+  <div class="modal" id="ordersModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__box">
+      <button class="modal__close" data-close aria-label="Yopish">✕</button>
+      <h2>📦 Buyurtmalarim</h2>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <button class="to-top" id="toTop" aria-label="Yuqoriga qaytish">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
